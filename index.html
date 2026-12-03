@@ -83,6 +83,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap;
 }
 .bar nav a:hover { color: var(--ink); }
+.bar nav a[aria-current="page"] {
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px; text-underline-offset: 0.5em;
+}
+
+/* Tabs: when JS is on, only the chosen section shows; the profile header goes with About.
+   Without JS everything stays on one page and the nav links scroll as before. */
+html.tabs main > section, html.tabs main > .profile { display: none; }
+html.tabs main > section.on { display: block; }
+html.tabs main > .profile.on { display: grid; }
+html.tabs main > section:not(#about) { border-top: 0; padding-top: 3rem; min-height: 60vh; }
 
 /* Profile header */
 .profile {
@@ -177,14 +188,16 @@ footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var
   .bar ul { gap: 1rem; }
   .bar nav a { font-size: 0.85rem; }
   .dated li, .edu div { grid-template-columns: 1fr; gap: 0.15rem; }
+  html.tabs main > section:not(#about) { padding-top: 2rem; }
 }
 </style>
+<script>document.documentElement.classList.add("tabs");</script>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="home" href="#top">Estepan Ashkarian</a>
+    <a class="home" href="#about">Estepan Ashkarian</a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#about">About</a></li>
@@ -356,6 +369,45 @@ footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var
 <footer>
   <div class="wrap">Estepan Ashkarian · Department of Mathematics, Purdue University · Last updated November 2026</div>
 </footer>
+
+<script>
+(function () {
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  var profile = document.querySelector("main > .profile");
+  var links = document.querySelectorAll(".bar nav a");
+  var ids = sections.map(function (s) { return s.id; });
+
+  function show(first) {
+    var id = location.hash.slice(1);
+    if (ids.indexOf(id) < 0) id = "about";
+    sections.forEach(function (s) { s.classList.toggle("on", s.id === id); });
+    profile.classList.toggle("on", id === "about");
+    links.forEach(function (a) {
+      if (a.getAttribute("href") !== "#" + id) { a.removeAttribute("aria-current"); return; }
+      a.setAttribute("aria-current", "page");
+    });
+    keepInView();
+    var title = document.querySelector("#" + id + " h2");
+    document.title = id === "about" ? "Estepan Ashkarian"
+      : title.textContent.replace(/^§\d+\s*/, "") + " · Estepan Ashkarian";
+    if (!first) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // On narrow screens the nav scrolls sideways: keep the current tab in view.
+  function keepInView() {
+    var a = document.querySelector('.bar nav a[aria-current="page"]');
+    if (!a) return;
+    var nav = a.closest("nav"), r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.right > n.right) nav.scrollLeft += r.right - n.right + 4;
+    else if (r.left < n.left) nav.scrollLeft -= n.left - r.left + 4;
+  }
+  if (document.fonts) document.fonts.ready.then(keepInView);
+
+  window.addEventListener("hashchange", function () { show(false); });
+  show(true);
+  if (location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+})();
+</script>
 
 </body>
 </html>
