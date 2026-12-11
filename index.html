@@ -143,10 +143,12 @@ p { margin: 0 0 1rem; }
 }
 .current { margin: 0 0 1.25rem; padding-left: 1.2rem; }
 .current li { margin-bottom: 0.3rem; }
-.edu { display: grid; gap: 1rem; }
-.edu div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+.edu { display: grid; gap: 1.1rem; }
+.edu > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
 .edu .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 0.25rem; }
 .edu p { margin: 0; min-width: 0; }
+.edu .school { font-weight: 600; }
+.edu .detail { color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
 
 /* Bibliography */
 .bib { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; counter-reset: ref; }
@@ -187,7 +189,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var
   .bar nav { margin-left: 0; }
   .bar ul { gap: 1rem; }
   .bar nav a { font-size: 0.85rem; }
-  .dated li, .edu div { grid-template-columns: 1fr; gap: 0.15rem; }
+  .dated li, .edu > div { grid-template-columns: 1fr; gap: 0.15rem; }
   html.tabs main > section:not(#about) { padding-top: 2rem; }
 }
 </style>
@@ -225,6 +227,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var
       </dl>
       <ul class="links">
         <li><a class="scholar" href="https://scholar.google.com/citations?user=984eUrQAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="Ashkarian_CV.pdf">CV (PDF)</a></li>
         <li><a href="https://www.math.purdue.edu/~stindel/">Advisor: Samy Tindel</a></li>
       </ul>
     </div>
@@ -248,15 +251,25 @@ footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var
     <div class="edu">
       <div>
         <span class="tag">PhD</span>
-        <p>Purdue University, in progress. Doctoral supervisor: <a href="https://www.math.purdue.edu/~stindel/">Samy Tindel</a>.</p>
+        <div>
+          <p class="school">Purdue University</p>
+          <p class="detail">Aug. 2022 – Apr. 2027 (expected) · Advisor: <a href="https://www.math.purdue.edu/~stindel/">Samy Tindel</a></p>
+        </div>
       </div>
       <div>
         <span class="tag">MS, 2022</span>
-        <p>American University of Beirut (AUB), August 2020 to May 2022. Supervisor: <a href="https://users.fmf.uni-lj.si/andrist/">Rafael Andrist</a>. Thesis in several complex variables and complex geometry: <a href="https://scholarworks.aub.edu.lb/bitstream/handle/10938/23418/AshkarianEstepan_2022.pdf?sequence=1"><em>Integrable Generators of Lie Algebras of Vector Fields on the Koras–Russell Cubic Threefold</em></a>.</p>
+        <div>
+          <p class="school">American University of Beirut</p>
+          <p class="detail">Sept. 2020 – May 2022 · Advisor: <a href="https://users.fmf.uni-lj.si/andrist/">Rafael Andrist</a></p>
+          <p class="detail">Thesis: <a href="https://scholarworks.aub.edu.lb/bitstream/handle/10938/23418/AshkarianEstepan_2022.pdf?sequence=1"><em>Integrable Generators of Lie Algebras of Vector Fields on the Koras–Russell Cubic Threefold</em></a> (several complex variables)</p>
+        </div>
       </div>
       <div>
         <span class="tag">BS, 2020</span>
-        <p>Lebanese University, Bachelor of Science in Mathematics.</p>
+        <div>
+          <p class="school">Lebanese University</p>
+          <p class="detail">Sept. 2017 – May 2020 · B.S. in Mathematics</p>
+        </div>
       </div>
     </div>
   </section>
